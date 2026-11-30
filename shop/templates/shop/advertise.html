@@ -1,0 +1,39 @@
+{% extends "shop/base.html" %}
+{% block title %}Advertise with us - {{ site_name }}{% endblock %}
+{% block content %}
+<h1>Advertise with {{ site_name }}</h1>
+<p class="muted">Reach customers across every platform. Good Will Hardware runs <strong>all forms of advertising and marketing</strong>.</p>
+
+<div class="grid grid-2">
+  <div class="card">
+    <h2>Every form of advertising</h2>
+    <ul>
+      <li><strong>Banner advertising</strong> - top bar, hero, sidebar &amp; mid-page banners on our site</li>
+      <li><strong>Pop-up advertising</strong> - 5 recurring pop-up ads + 5 pop-up notifications</li>
+      <li><strong>Video advertising</strong> - our video advert shared on every social platform</li>
+      <li><strong>Social media advertising &amp; marketing</strong> - WhatsApp, Telegram, Instagram, TikTok, YouTube, Facebook, X</li>
+      <li><strong>Email marketing</strong> - newsletter to subscribers</li>
+      <li><strong>SMS / call marketing</strong> - via {{ phone_primary }} / {{ phone_secondary }}</li>
+      <li><strong>Promotions &amp; discounts</strong> - sales, promo codes, offers</li>
+      <li><strong>Paid partnerships &amp; sponsorships</strong></li>
+      <li><strong>SEO &amp; shareable social-media kit</strong></li>
+      <li><strong>In-store advertising</strong> - at our Rwebikona, Mbarara shop</li>
+    </ul>
+    <p class="muted small">Talk to us: <a href="tel:{{ phone_primary_intl }}">{{ phone_primary }}</a> / <a href="tel:{{ phone_secondary_intl }}">{{ phone_secondary }}</a> &middot; <a href="https://wa.me/{{ whatsapp_primary }}" target="_blank" rel="noopener">WhatsApp</a></p>
+  </div>
+
+  <div class="form-card" style="max-width:none;margin:0;">
+    <h2>Submit an advertising request</h2>
+    {% if form.non_field_errors %}<div class="nonfield-errors">{{ form.non_field_errors }}</div>{% endif %}
+    <form method="post" action="{% url 'shop:advertise' %}">
+      {% csrf_token %}
+      <div class="form-row"><label>Name</label>{{ form.name }}{{ form.name.errors }}</div>
+      <div class="form-row"><label>Email</label>{{ form.email }}{{ form.email.errors }}</div>
+      <div class="form-row"><label>Phone</label>{{ form.phone }}{{ form.phone.errors }}</div>
+      <div class="form-row"><label>Advertising type</label>{{ form.ad_type }}{{ form.ad_type.errors }}</div>
+      <div class="form-row"><label>Message</label>{{ form.message }}{{ form.message.errors }}</div>
+      <button type="submit" class="btn btn-block">Submit advertising request</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

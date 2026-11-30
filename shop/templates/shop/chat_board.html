@@ -1,0 +1,26 @@
+{% extends "shop/base.html" %}
+{% block title %}Chat board - {{ site_name }}{% endblock %}
+{% block content %}
+<h1>💬 {{ site_name }} Chat board</h1>
+<p class="muted">Ask questions, leave messages - . Call {{ phone_primary }} / {{ phone_secondary }}. Prefer an instant answer? <a href="{% url 'shop:chat' %}">Use the chat bot</a>.</p>
+
+<div class="form-card wide" style="margin:0 0 1.5rem;">
+  <h2>Post a message</h2>
+  <form method="post" action="{% url 'shop:chat_board' %}">
+    {% csrf_token %}
+    {% if not user.is_authenticated %}
+    <div class="form-row"><label>Your name</label><input type="text" name="name" placeholder="Name (optional)" value="Guest"></div>
+    {% endif %}
+    <div class="form-row"><label>Message</label><textarea name="message" rows="3" required></textarea></div>
+    <button type="submit" class="btn">Send</button>
+  </form>
+</div>
+
+<h2>Messages</h2>
+{% for p in posts %}
+<div class="card" style="max-width:760px;">
+  <div class="row" style="justify-content:space-between;"><strong>{{ p.author_name }}</strong><span class="muted small">{{ p.created_at|date:"M d, Y H:i" }}</span></div>
+  <p>{{ p.text|linebreaksbr }}</p>
+</div>
+{% empty %}<p>No messages yet. Be the first!</p>{% endfor %}
+{% endblock %}

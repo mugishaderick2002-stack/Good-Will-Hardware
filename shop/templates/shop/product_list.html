@@ -1,0 +1,22 @@
+{% extends "shop/base.html" %}
+{% block title %}{{ title }} - {{ site_name }}{% endblock %}
+{% block content %}
+<h1>{{ title }}{% if query %} - results for "{{ query }}"{% endif %}</h1>
+{% if category %}<p class="muted">{{ category.description }}</p>{% endif %}
+
+<form class="search-form" action="{% url 'shop:search' %}" method="get" style="max-width:480px;margin-bottom:1rem;">
+  <input type="text" name="q" placeholder="Search hardware..." value="{{ query|default:'' }}">
+  <button type="submit" class="btn">Search</button>
+</form>
+
+<div class="grid grid-cards">
+  {% for product in products %}{% include "shop/_product_card.html" %}{% empty %}
+    <p>No products found.{% if query %} Try another search.{% endif %}</p>
+  {% endfor %}
+</div>
+
+<div class="ad-banner mt">
+  <h3>Can't find it? Ask {{ site_name }}!</h3>
+  <p>Call {{ phone_primary }} or {{ phone_secondary }} - we stock quality hardware in Mbarara. <a href="{% url 'shop:chat' %}">Chat with our bot</a>.</p>
+</div>
+{% endblock %}

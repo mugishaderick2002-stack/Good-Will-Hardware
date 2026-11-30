@@ -1,0 +1,55 @@
+{% extends "shop/base.html" %}
+{% block title %}Marketing hub - {{ site_name }}{% endblock %}
+{% block content %}
+<h1>{{ site_name }} - Marketing hub</h1>
+<p class="muted">Everything to promote Good Will Hardware across all platforms.</p>
+
+<div class="grid grid-2">
+  <div class="card">
+    <h2>📣 All marketing channels</h2>
+    <ul>
+      <li>Pop-up notifications (5, recurring every 2 minutes)</li>
+      <li>Pop-up ads (5, recurring every 5 minutes)</li>
+      <li>Announcement bar &amp; banner ads</li>
+      <li>Hero &amp; sidebar &amp; mid-page ads</li>
+      <li>Video advert (MP4) for every platform</li>
+      <li>Social-media kit &amp; share buttons</li>
+      <li>Email newsletter / subscriber list</li>
+      <li>Promo codes &amp; sales</li>
+      <li>SEO meta tags &amp; Open Graph</li>
+      <li>Call &amp; WhatsApp marketing: {{ phone_primary }} / {{ phone_secondary }}</li>
+    </ul>
+    <p><a class="btn" href="{% url 'shop:advertise' %}">Advertise with us</a></p>
+  </div>
+
+  <div class="card">
+    <h2>🎬 One video advert - everywhere</h2>
+    <p>Watch and share our single video advert on WhatsApp, Telegram, Instagram, TikTok, YouTube, Facebook and X.</p>
+    <p><a class="btn btn-accent" href="{% url 'shop:advert_video' %}">Watch the video advert</a></p>
+    <p class="muted small">Share pack for social media teams.</p>
+  </div>
+
+  <div class="card">
+    <h2>📱 Social media</h2>
+    <p>Follow &amp; share Good Will Hardware on every platform.</p>
+    <p><a class="btn btn-secondary" href="{% url 'shop:social' %}">All social platforms</a></p>
+  </div>
+
+  <div class="card">
+    <h2>✉️ Email marketing</h2>
+    <form method="post" action="{% url 'shop:newsletter_subscribe' %}">
+      {% csrf_token %}
+      <div class="form-row"><input type="email" name="email" placeholder="Your email" required></div>
+      <button type="submit" class="btn">Join the list</button>
+    </form>
+  </div>
+</div>
+
+<section class="section ad-banner">
+  <h2>🏷 Business info for posts</h2>
+  <p><strong>{{ site_name }}</strong> - {{ site_tagline }}<br>
+  📍 {{ site_address }}<br>
+  📞 {{ phone_primary }} / {{ phone_secondary }}<br>
+  Hashtags: #GoodWillHardware #Mbarara #Uganda #Hardware #MbararaBushenyiRoad #Rwebikona #BuildingMaterials #Tools #Plumbing #Electrical #Paints</p>
+</section>
+{% endblock %}

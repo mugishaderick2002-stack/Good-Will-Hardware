@@ -1,0 +1,57 @@
+{% extends "shop/base.html" %}
+{% load static shop_tags %}
+{% block title %}{{ product.name }} - {{ site_name }}{% endblock %}
+{% block meta_description %}{{ product.description|truncatewords:30 }} - {{ site_name }}, Mbarara, Uganda.{% endblock %}
+{% block content %}
+<p class="muted"><a href="{% url 'shop:home' %}">Home</a> / <a href="{% url 'shop:products' %}">Products</a> / <a href="{{ product.category.get_absolute_url }}">{{ product.category.name }}</a> / {{ product.name }}</p>
+
+<div class="product-detail">
+  <div>
+    {% if product.image_display %}
+      <img src="{% img_src product.image_display %}" alt="{{ product.name }}">
+    {% else %}
+      <img src="{% static 'shop/img/products/placeholder.svg' %}" alt="{{ product.name }}">
+    {% endif %}
+  </div>
+  <div>
+    <span class="muted">{{ product.category.name }}</span>
+    <h1>{{ product.name }}</h1>
+    <div class="price" style="font-size:1.5rem;">UGX {{ product.price }}
+      {% if product.old_price %}<span class="old-price">UGX {{ product.old_price }}</span> <span class="badge badge-sale">-{{ product.discount_percent }}%</span>{% endif %}
+    </div>
+    <p class="muted">{% if product.in_stock %}In stock ({{ product.stock }} available){% else %}Out of stock{% endif %}</p>
+
+    <h3>Product description</h3>
+    <p>{{ product.description|linebreaksbr }}</p>
+
+    {% if user.is_authenticated %}
+      {% if product.in_stock %}
+      <form method="post" action="{% url 'shop:cart_add' product.pk %}" class="add-to-cart">
+        {% csrf_token %}
+        <label>Qty <input type="number" name="quantity" value="1" min="1" max="{{ product.stock }}"></label>
+        <button type="submit" class="btn">Add to cart</button>
+      </form>
+      {% endif %}
+    {% else %}
+      <p><a class="btn" href="{% url 'shop:login' %}?next={{ product.get_absolute_url }}">Log in to buy</a>
+         <a class="btn btn-secondary" href="{% url 'shop:register' %}">Create account</a></p>
+    {% endif %}
+
+    <p class="muted small mt">📞 Need help? Call <a href="tel:{{ phone_primary_intl }}">{{ phone_primary }}</a> or <a href="tel:{{ phone_secondary_intl }}">{{ phone_secondary }}</a>, or <a href="https://wa.me/{{ whatsapp_primary }}" target="_blank" rel="noopener">WhatsApp us</a>.</p>
+
+    <!-- Share this product (social marketing) -->
+    <p class="small"><strong>Share:</strong>
+      <a href="https://wa.me/?text={{ product.name|urlencode }}%20-%20{{ site_name|urlencode }}" target="_blank" rel="noopener">WhatsApp</a> &middot;
+      <a href="https://t.me/share/url?url={{ request.build_absolute_uri|urlencode }}&amp;text={{ product.name|urlencode }}" target="_blank" rel="noopener">Telegram</a> &middot;
+      <a href="https://www.facebook.com/sharer/sharer.php?u={{ request.build_absolute_uri|urlencode }}" target="_blank" rel="noopener">Facebook</a>
+    </p>
+  </div>
+</div>
+
+{% if related %}
+<section class="section">
+  <h2>Related hardware</h2>
+  <div class="grid grid-cards">{% for product in related %}{% include "shop/_product_card.html" %}{% endfor %}</div>
+</section>
+{% endif %}
+{% endblock %}

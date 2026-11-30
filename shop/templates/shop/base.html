@@ -1,0 +1,227 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ site_name }} - {{ site_tagline }}{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}{{ site_name }} - quality hardware in Rwebikona, Mbarara-Bushenyi Road, Mbarara City, Uganda. Call {{ phone_primary }} or {{ phone_secondary }}.{% endblock %}">
+  <meta name="keywords" content="Good Will Hardware, hardware Mbarara, building materials Uganda, tools Mbarara, plumbing, electrical, paints, Mbarara-Bushenyi Road">
+  <meta name="author" content="{{ site_name }}">
+  <!-- Open Graph / social media marketing -->
+  <meta property="og:title" content="{% block og_title %}{{ site_name }}{% endblock %}">
+  <meta property="og:description" content="Quality hardware in Mbarara, Uganda. {{ phone_primary }} / {{ phone_secondary }}.">
+  <meta property="og:image" content="{% static 'shop/img/logo.png' %}">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="{% static 'shop/img/favicon.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'shop/css/style.css' %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+</head>
+<body>
+  <!-- ============ TOP ANNOUNCEMENT BAR (advertising) ============ -->
+  <div class="announce-bar">
+    {% for ad in top_ads %}
+      <span class="announce-item">{{ ad.title }}{% if ad.subtitle %} - {{ ad.subtitle }}{% endif %}</span>
+    {% endfor %}
+    <span class="announce-item">📞 Call <a href="tel:{{ phone_primary_intl }}">{{ phone_primary }}</a> or <a href="tel:{{ phone_secondary_intl }}">{{ phone_secondary }}</a></span>
+    <span class="announce-item">📍 {{ site_address }}</span>
+    <span class="announce-item"><a href="{% url 'shop:promotions' %}">Promotions &amp; offers!</a></span>
+  </div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header">
+    <div class="header-top">
+      <a class="brand" href="{% url 'shop:home' %}">
+        <img src="{% static 'shop/img/logo.svg' %}" alt="{{ site_name }} logo" class="logo">
+        <span class="brand-name">{{ site_name }}<small>{{ site_tagline }}</small></span>
+      </a>
+      <form class="search-form" action="{% url 'shop:search' %}" method="get" role="search">
+        <input type="text" name="q" placeholder="Search hardware..." value="{{ query|default:'' }}">
+        <button type="submit">Search</button>
+      </form>
+      <div class="header-actions">
+        <a class="call-btn" href="tel:{{ phone_primary_intl }}">📞 {{ phone_primary }}</a>
+        <a class="call-btn" href="tel:{{ phone_secondary_intl }}">📞 {{ phone_secondary }}</a>
+        <a class="wa-btn" href="https://wa.me/{{ whatsapp_primary }}" target="_blank" rel="noopener">WhatsApp</a>
+        {% if user.is_authenticated %}
+          <a class="link" href="{% url 'shop:account' %}">Hi, {{ user.get_short_name }}</a>
+          <form method="post" action="{% url 'shop:logout' %}" class="inline-form">
+            {% csrf_token %}<button type="submit" class="link-btn">Log out</button>
+          </form>
+        {% else %}
+          <a class="link" href="{% url 'shop:login' %}">Log in</a>
+          <a class="btn btn-small" href="{% url 'shop:register' %}">Create account</a>
+        {% endif %}
+        <a class="cart-btn" href="{% url 'shop:cart' %}">🛒 Cart ({{ cart_count }})</a>
+        {% if user.is_authenticated and user.is_staff %}
+          <a class="link" href="{% url 'shop:admin_dashboard' %}">Admin</a>
+        {% endif %}
+      </div>
+    </div>
+    <nav class="main-nav">
+      <a href="{% url 'shop:home' %}">Home</a>
+      <a href="{% url 'shop:products' %}">All products</a>
+      {% for c in categories %}
+        <a href="{{ c.get_absolute_url }}">{{ c.name }}</a>
+      {% endfor %}
+      <a href="{% url 'shop:promotions' %}">Promotions</a>
+      <a href="{% url 'shop:advert_video' %}">Video advert</a>
+      <a href="{% url 'shop:marketing' %}">Marketing</a>
+      <a href="{% url 'shop:advertise' %}">Advertise with us</a>
+      <a href="{% url 'shop:social' %}">Social media</a>
+      <a href="{% url 'shop:chat' %}">💬 Chat bot</a>
+      <a href="{% url 'shop:chat_board' %}">Chat board</a>
+      <a href="{% url 'shop:contact' %}">Contact</a>
+    </nav>
+  </header>
+
+  <!-- ============ MESSAGES ============ -->
+  {% if messages %}
+  <div class="messages">
+    {% for message in messages %}
+      <div class="message message-{{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <main class="content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div>
+        <img src="{% static 'shop/img/logo.svg' %}" alt="{{ site_name }}" class="logo logo-footer">
+        <h3>{{ site_name }}</h3>
+        <p>{{ site_tagline }}</p>
+        <p>📍 {{ site_address }}</p>
+        <p>📞 <a href="tel:{{ phone_primary_intl }}">{{ phone_primary }}</a> &nbsp; <a href="tel:{{ phone_secondary_intl }}">{{ phone_secondary }}</a></p>
+        <p>WhatsApp: <a href="https://wa.me/{{ whatsapp_primary }}" target="_blank" rel="noopener">{{ phone_primary }}</a> &nbsp; <a href="https://wa.me/{{ whatsapp_secondary }}" target="_blank" rel="noopener">{{ phone_secondary }}</a></p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="{% url 'shop:products' %}">All products</a></li>
+          {% for c in categories %}<li><a href="{{ c.get_absolute_url }}">{{ c.name }}</a></li>{% endfor %}
+          <li><a href="{% url 'shop:cart' %}">Cart</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Customers</h4>
+        <ul>
+          <li><a href="{% url 'shop:register' %}">Create account</a></li>
+          <li><a href="{% url 'shop:login' %}">Log in</a></li>
+          <li><a href="{% url 'shop:account' %}">My orders</a></li>
+          <li><a href="{% url 'shop:contact' %}">Contact us</a></li>
+          <li><a href="{% url 'shop:chat' %}">Chat bot</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Marketing &amp; advertising</h4>
+        <ul>
+          <li><a href="{% url 'shop:promotions' %}">Promotions</a></li>
+          <li><a href="{% url 'shop:advertise' %}">Advertise with us</a></li>
+          <li><a href="{% url 'shop:advert_video' %}">Video advert</a></li>
+          <li><a href="{% url 'shop:marketing' %}">Social media kit</a></li>
+          <li><a href="{% url 'shop:social' %}">Social media</a></li>
+        </ul>
+        <h4>Subscribe (marketing)</h4>
+        <form method="post" action="{% url 'shop:newsletter_subscribe' %}" class="newsletter-form">
+          {% csrf_token %}
+          <input type="email" name="email" placeholder="Your email" required>
+          <input type="text" name="name" placeholder="Name (optional)">
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+      <div>
+        <h4>Follow us on every platform</h4>
+        <ul class="social-list">
+          {% for p in social_platforms %}
+            <li><a href="{{ p.url }}" target="_blank" rel="noopener">{{ p.name }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+    <div class="social-bar">
+      {% for p in social_platforms %}
+        <a class="social-btn social-{{ p.icon }}" href="{{ p.url }}" target="_blank" rel="noopener" title="{{ p.name }}">{{ p.name }}</a>
+      {% endfor %}
+      <a class="social-btn social-whatsapp" href="https://wa.me/{{ whatsapp_secondary }}" target="_blank" rel="noopener" title="WhatsApp second line">WhatsApp 2</a>
+    </div>
+    <div class="footer-bottom">
+      &copy; {% now "Y" %} {{ site_name }}, {{ site_address }}. All rights reserved. {{ phone_primary }} / {{ phone_secondary }}.
+      <a href="{% url 'shop:admin_login' %}">Admin login</a>
+    </div>
+  </footer>
+
+  <!-- ================================================================== -->
+  <!-- POP-UP NOTIFICATIONS (5) - pure CSS.                 -->
+  <!-- Each always appears after 2 minutes; one every 2 minutes; cycles.   -->
+  <!-- ================================================================== -->
+  <div class="notifications" aria-live="polite">
+    <div class="popup-notif popup-notif-1" style="animation-delay:120s;">
+      <strong>Welcome to {{ site_name }}!</strong><span>Quality hardware, Mbarara. Call {{ phone_primary }}.</span>
+      <a href="{% url 'shop:home' %}">Shop now</a>
+    </div>
+    <div class="popup-notif popup-notif-2" style="animation-delay:240s;">
+      <strong>Need a quote?</strong><span>WhatsApp us on {{ phone_primary }} - we reply fast!</span>
+      <a href="https://wa.me/{{ whatsapp_primary }}" target="_blank" rel="noopener">Chat on WhatsApp</a>
+    </div>
+    <div class="popup-notif popup-notif-3" style="animation-delay:360s;">
+      <strong>Free delivery in Mbarara!</strong><span>On orders above UGX 100,000. Rwebikona, Mbarara-Bushenyi Road.</span>
+      <a href="{% url 'shop:products' %}">Order now</a>
+    </div>
+    <div class="popup-notif popup-notif-4" style="animation-delay:480s;">
+      <strong>Create your account!</strong><span>Full name, phone, email + a 5-8 digit numeric password.</span>
+      <a href="{% url 'shop:register' %}">Create account</a>
+    </div>
+    <div class="popup-notif popup-notif-5" style="animation-delay:600s;">
+      <strong>New promotions every week!</strong><span>Subscribe for offers &amp; discounts from Good Will Hardware.</span>
+      <a href="{% url 'shop:promotions' %}">See promotions</a>
+    </div>
+  </div>
+
+  <!-- ================================================================== -->
+  <!-- POP-UP ADS (5) - pure CSS.                           -->
+  <!-- Each always appears after 5 minutes; one every 5 minutes; cycles.   -->
+  <!-- All advertising Good Will Hardware.                                 -->
+  <!-- ================================================================== -->
+  <div class="popup-ads" aria-live="polite">
+    <div class="popup-ad popup-ad-1" style="animation-delay:300s;">
+      <span class="ad-badge">AD</span>
+      <strong>Good Will Hardware - Quality hardware!</strong>
+      <span>Tools, building materials, plumbing, electrical &amp; paints. Mbarara-Bushenyi Road.</span>
+      <a href="{% url 'shop:products' %}">Shop Good Will Hardware</a>
+    </div>
+    <div class="popup-ad popup-ad-2" style="animation-delay:600s;">
+      <span class="ad-badge">AD</span>
+      <strong>Call Good Will Hardware!</strong>
+      <span>{{ phone_primary }} or {{ phone_secondary }}. We are in Rwebikona, Mbarara, Uganda.</span>
+      <a href="tel:{{ phone_primary_intl }}">Call now</a>
+    </div>
+    <div class="popup-ad popup-ad-3" style="animation-delay:900s;">
+      <span class="ad-badge">AD</span>
+      <strong>Watch our video advert!</strong>
+      <span>Good Will Hardware on every social platform. One video advert for all.</span>
+      <a href="{% url 'shop:advert_video' %}">Watch video advert</a>
+    </div>
+    <div class="popup-ad popup-ad-4" style="animation-delay:1200s;">
+      <span class="ad-badge">AD</span>
+      <strong>Follow Good Will Hardware!</strong>
+      <span>WhatsApp, Telegram, Instagram, TikTok, YouTube &amp; more. {{ phone_primary }} / {{ phone_secondary }}.</span>
+      <a href="{% url 'shop:social' %}">All social platforms</a>
+    </div>
+    <div class="popup-ad popup-ad-5" style="animation-delay:1500s;">
+      <span class="ad-badge">AD</span>
+      <strong>Advertise with Good Will Hardware!</strong>
+      <span>Reach customers across every platform. Subscribe &amp; get promotions.</span>
+      <a href="{% url 'shop:advertise' %}">Advertise with us</a>
+    </div>
+  </div>
+
+  <!-- Fixed chat bot launcher (links to server-rendered chat) -->
+  <a class="chat-launcher" href="{% url 'shop:chat' %}" title="Chat with Good Will Hardware">💬 Chat bot</a>
+</body>
+</html>

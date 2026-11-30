@@ -1,0 +1,50 @@
+{% extends "shop/base.html" %}
+{% load static %}
+{% block title %}Video advert - {{ site_name }}{% endblock %}
+{% block content %}
+<h1>🎬 {{ site_name }} - Video advert</h1>
+<p class="muted">One video advert for Good Will Hardware - share it on <strong>every social media platform</strong>: WhatsApp, Telegram, Instagram, TikTok, YouTube, Facebook &amp; X.</p>
+
+<div class="video-wrap">
+  <video controls playsinline preload="metadata" poster="{% static 'shop/img/ads/advert-poster.png' %}">
+    <source src="{% static 'shop/video/goodwill-advert.mp4' %}" type="video/mp4">
+    Your browser does not support video. <a href="{% static 'shop/video/goodwill-advert.mp4' %}">Download the video advert (MP4)</a>.
+  </video>
+</div>
+
+<div class="row center" style="justify-content:center;">
+  <a class="btn" href="{% static 'shop/video/goodwill-advert.mp4' %}" download>Download video advert (MP4)</a>
+  <a class="btn btn-secondary" href="{% static 'shop/video/goodwill-advert.gif' %}" download>Download animated GIF</a>
+  <a class="btn btn-accent" href="{% static 'shop/img/logo.png' %}" download>Download logo</a>
+</div>
+
+<section class="section">
+  <h2>Your video (WhatsApp)</h2>
+  <div class="video-wrap">
+    <video controls playsinline preload="metadata">
+      <source src="{% static 'shop/video/whatsapp-video-2026-11-27.mp4' %}" type="video/mp4">
+      Your browser does not support video. <a href="{% static 'shop/video/whatsapp-video-2026-11-27.mp4' %}">Download your video</a>.
+    </video>
+  </div>
+  <p class="muted small center"><a href="{% static 'shop/video/whatsapp-video-2026-11-27.mp4' %}" download>Download your video (MP4, with sound)</a>. Shown alongside our Good Will Hardware advert; share it too. (We can't view its contents in this environment.)</p>
+</section>
+
+<section class="section">
+  <h2>Share on all social media platforms</h2>
+  <div class="share-grid">
+    <a class="btn social-whatsapp" target="_blank" rel="noopener" href="https://wa.me/?text={{ site_name|urlencode }}%20video%20advert%20{{ request.build_absolute_uri|urlencode }}">Share on WhatsApp</a>
+    <a class="btn social-telegram" target="_blank" rel="noopener" href="https://t.me/share/url?url={{ request.build_absolute_uri|urlencode }}&amp;text={{ site_name|urlencode }}">Share on Telegram</a>
+    <a class="btn social-instagram" target="_blank" rel="noopener" href="https://www.instagram.com/goodwillhardware">Instagram</a>
+    <a class="btn social-tiktok" target="_blank" rel="noopener" href="https://www.tiktok.com/@goodwillhardware">TikTok</a>
+    <a class="btn social-youtube" target="_blank" rel="noopener" href="https://www.youtube.com/@goodwillhardware">YouTube</a>
+    <a class="btn social-facebook" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u={{ request.build_absolute_uri|urlencode }}">Share on Facebook</a>
+    <a class="btn social-x" target="_blank" rel="noopener" href="https://x.com/intent/post?text={{ site_name|urlencode }}&amp;url={{ request.build_absolute_uri|urlencode }}">Share on X</a>
+  </div>
+  <p class="muted small mt">Download the MP4 above to upload natively to Instagram Reels, TikTok, YouTube Shorts, WhatsApp Status, Telegram, Facebook &amp; all platforms. Phones: <a href="tel:{{ phone_primary_intl }}">{{ phone_primary }}</a> / <a href="tel:{{ phone_secondary_intl }}">{{ phone_secondary }}</a>.</p>
+</section>
+
+<section class="section ad-banner">
+  <h2>🏷 Caption to use everywhere</h2>
+  <p>{{ site_name }} - quality hardware in Rwebikona, Mbarara-Bushenyi Road, Mbarara City, Uganda. Tools, building materials, plumbing, electrical &amp; paints. Call / WhatsApp {{ phone_primary }} or {{ phone_secondary }}. #GoodWillHardware #Mbarara #Uganda #Hardware</p>
+</section>
+{% endblock %}

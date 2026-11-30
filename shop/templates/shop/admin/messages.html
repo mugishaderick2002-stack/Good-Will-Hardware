@@ -1,0 +1,17 @@
+{% extends "shop/admin/base.html" %}
+{% block title %}Messages - Admin{% endblock %}
+{% block content %}
+<h1>Contact messages</h1>
+<table class="table">
+  <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Subject</th><th>Message</th><th>Date</th><th>Handled</th></tr></thead>
+  <tbody>
+    {% for m in contact_messages %}
+    <tr>
+      <td>{{ m.name }}</td><td>{{ m.email }}</td><td>{{ m.phone|default:"-" }}</td><td>{{ m.subject|default:"-" }}</td><td class="small">{{ m.message|truncatewords:25 }}</td><td>{{ m.created_at|date:"M d, Y" }}</td>
+      <td>{{ m.handled|yesno:"Yes,No" }}
+        <form method="post" action="{% url 'shop:admin_message_handled' m.pk %}">{% csrf_token %}<button type="submit" class="link-btn small">toggle</button></form></td>
+    </tr>
+    {% empty %}<tr><td colspan="7">No messages.</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endblock %}

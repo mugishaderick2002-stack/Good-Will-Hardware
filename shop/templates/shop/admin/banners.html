@@ -1,0 +1,27 @@
+{% extends "shop/admin/base.html" %}
+{% block title %}Banners / Ads - Admin{% endblock %}
+{% block content %}
+<h1>Advertising banners</h1>
+<table class="table">
+  <thead><tr><th>Title</th><th>Slot</th><th>Subtitle</th><th>Link</th><th>Active</th><th></th></tr></thead>
+  <tbody>
+    {% for b in banners %}
+    <tr><td>{{ b.title }}</td><td>{{ b.get_slot_display }}</td><td>{{ b.subtitle }}</td><td class="small">{{ b.link_url }}</td><td>{{ b.active|yesno:"Yes,No" }}</td>
+      <td><form method="post" action="{% url 'shop:admin_banner_delete' b.pk %}">{% csrf_token %}<button type="submit" class="link-btn">Delete</button></form></td></tr>
+    {% empty %}<tr><td colspan="6">No banners.</td></tr>{% endfor %}
+  </tbody>
+</table>
+
+<div class="form-card wide" style="margin-top:1.5rem;">
+  <h2>Add banner / ad</h2>
+  <form method="post">{% csrf_token %}<input type="hidden" name="action" value="add">
+    <div class="form-row"><label>Title</label><input type="text" name="title" required></div>
+    <div class="form-row"><label>Subtitle</label><input type="text" name="subtitle"></div>
+    <div class="form-row"><label>Slot</label><select name="slot">{% for value, label in slots %}<option value="{{ value }}">{{ label }}</option>{% endfor %}</select></div>
+    <div class="form-row"><label>Link URL</label><input type="text" name="link_url"></div>
+    <div class="form-row"><label>Order</label><input type="number" name="order" value="0"></div>
+    <div class="form-row checkbox-row"><input type="checkbox" name="active" id="active" checked><label for="active">Active</label></div>
+    <button type="submit" class="btn">Add banner</button>
+  </form>
+</div>
+{% endblock %}

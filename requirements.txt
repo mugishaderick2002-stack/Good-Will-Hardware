@@ -1,0 +1,6 @@
+# Good Will Hardware - Django + Python (HTML/CSS, no JavaScript)
+# Works on Vercel serverless and any Python host. Online PostgreSQL database.
+Django==6.1.3
+psycopg[binary]==3.3.9
+Pillow==13.0.0
+whitenoise==6.12.0

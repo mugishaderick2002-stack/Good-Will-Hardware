@@ -1,0 +1,46 @@
+{% extends "shop/base.html" %}
+{% block title %}Your cart - {{ site_name }}{% endblock %}
+{% block content %}
+<h1>Your shopping cart</h1>
+
+{% if items %}
+<table class="table">
+  <thead><tr><th>Product</th><th class="num">Price</th><th>Qty</th><th class="num">Line total</th><th></th></tr></thead>
+  <tbody>
+    {% for item in items %}
+    <tr>
+      <td><a href="{{ item.product.get_absolute_url }}">{{ item.product.name }}</a></td>
+      <td class="num">UGX {{ item.product.price }}</td>
+      <td>
+        <form method="post" action="{% url 'shop:cart_update' item.product.pk %}" class="cart-actions">
+          {% csrf_token %}
+          <input type="number" name="quantity" value="{{ item.quantity }}" min="0" class="qty-input">
+          <button type="submit" class="btn btn-small">Update</button>
+        </form>
+      </td>
+      <td class="num">UGX {{ item.line_total }}</td>
+      <td>
+        <form method="post" action="{% url 'shop:cart_remove' item.product.pk %}">
+          {% csrf_token %}<button type="submit" class="link-btn">Remove</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<div class="totals"><strong>Total: UGX {{ total }}</strong></div>
+
+<div class="row mt" style="justify-content:space-between;">
+  <div>
+    <a class="btn btn-secondary" href="{% url 'shop:products' %}">Keep shopping</a>
+    <form method="post" action="{% url 'shop:cart_clear' %}" class="inline-form">{% csrf_token %}<button type="submit" class="link-btn">Clear cart</button></form>
+  </div>
+  <a class="btn btn-accent" href="{% url 'shop:checkout' %}">Proceed to checkout</a>
+</div>
+
+{% else %}
+<p>Your cart is empty. <a href="{% url 'shop:products' %}">Browse hardware</a>.</p>
+{% if not user.is_authenticated %}<p class="muted">Customers must <a href="{% url 'shop:register' %}">create an account</a> first.</p>{% endif %}
+{% endif %}
+{% endblock %}

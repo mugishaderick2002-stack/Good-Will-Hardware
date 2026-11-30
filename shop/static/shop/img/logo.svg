@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="120" viewBox="0 0 320 120" role="img" aria-label="Good Will Hardware logo">
+  <rect width="320" height="120" rx="14" fill="#000000"/>
+  <!-- hammer -->
+  <g transform="translate(18,30)">
+    <rect x="28" y="6" width="10" height="52" rx="3" fill="#cfe0f2" transform="rotate(25 33 32)"/>
+    <rect x="14" y="2" width="34" height="14" rx="3" fill="#1e8e3e" transform="rotate(25 33 32)"/>
+    <circle cx="33" cy="58" r="4" fill="#cfe0f2"/>
+  </g>
+  <!-- safety stripe -->
+  <rect x="14" y="96" width="292" height="6" fill="#1e8e3e"/>
+  <text x="78" y="52" font-family="Arial,Helvetica,sans-serif" font-size="26" font-weight="800" fill="#cfe0f2">GOOD WILL</text>
+  <text x="78" y="82" font-family="Arial,Helvetica,sans-serif" font-size="26" font-weight="800" fill="#1e8e3e">HARDWARE</text>
+</svg>

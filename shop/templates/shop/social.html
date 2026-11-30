@@ -1,0 +1,23 @@
+{% extends "shop/base.html" %}
+{% block title %}Social media - {{ site_name }}{% endblock %}
+{% block content %}
+<h1>Follow {{ site_name }} on every platform</h1>
+<p class="muted">WhatsApp, Telegram, Instagram, TikTok, YouTube, Facebook &amp; X. Calls &amp; social: <strong>{{ phone_primary }}</strong> / <strong>{{ phone_secondary }}</strong>.</p>
+
+<div class="grid grid-cards">
+  {% for p in social_platforms %}
+  <a class="card center" href="{{ p.url }}" target="_blank" rel="noopener">
+    <h3>{{ p.name }}</h3><p class="muted small">Follow Good Will Hardware</p>
+  </a>
+  {% endfor %}
+  <a class="card center" href="https://wa.me/{{ whatsapp_secondary }}" target="_blank" rel="noopener"><h3>WhatsApp 2</h3><p class="muted small">{{ phone_secondary }}</p></a>
+  <a class="card center" href="https://wa.me/{{ whatsapp_primary }}" target="_blank" rel="noopener"><h3>WhatsApp</h3><p class="muted small">{{ phone_primary }}</p></a>
+  <a class="card center" href="tel:{{ phone_primary_intl }}"><h3>Call</h3><p class="muted small">{{ phone_primary }}</p></a>
+  <a class="card center" href="tel:{{ phone_secondary_intl }}"><h3>Call</h3><p class="muted small">{{ phone_secondary }}</p></a>
+</div>
+
+<section class="section">
+  <h2>🎬 Our video advert</h2>
+  <p><a class="btn btn-accent" href="{% url 'shop:advert_video' %}">Watch &amp; share the video advert on all platforms</a></p>
+</section>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% load static shop_tags %}
+<article class="card product-card">
+  {% if product.discount_percent %}<span class="badge badge-sale" style="position:absolute;top:8px;left:8px;">-{{ product.discount_percent }}%</span>{% endif %}
+  <a href="{{ product.get_absolute_url }}">
+    {% if product.image_display %}
+      <img src="{% img_src product.image_display %}" alt="{{ product.name }}">
+    {% else %}
+      <img src="{% static 'shop/img/products/placeholder.svg' %}" alt="{{ product.name }}">
+    {% endif %}
+  </a>
+  <span class="muted small">{{ product.category.name }}</span>
+  <h3><a href="{{ product.get_absolute_url }}">{{ product.name }}</a></h3>
+  <p class="muted small">{{ product.description|truncatewords:18 }}</p>
+  <div class="price">UGX {{ product.price }}
+    {% if product.old_price %}<span class="old-price">UGX {{ product.old_price }}</span>{% endif %}
+  </div>
+  {% if product.in_stock %}<span class="badge" style="background:#e7f6ec;color:#145a24;align-self:flex-start;">In stock</span>{% else %}<span class="badge" style="background:#fdecef;color:#8f0a20;align-self:flex-start;">Out of stock</span>{% endif %}
+  <div style="margin-top:auto;">
+    {% if user.is_authenticated %}
+      <form method="post" action="{% url 'shop:cart_add' product.pk %}">
+        {% csrf_token %}
+        <input type="hidden" name="quantity" value="1">
+        <button type="submit" class="btn btn-block" {% if not product.in_stock %}disabled{% endif %}>Add to cart</button>
+      </form>
+    {% else %}
+      <a class="btn btn-block" href="{% url 'shop:login' %}?next={{ product.get_absolute_url }}">Log in to buy</a>
+    {% endif %}
+    <a href="{{ product.get_absolute_url }}" class="small">Details</a>
+  </div>
+</article>

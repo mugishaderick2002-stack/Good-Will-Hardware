@@ -1,0 +1,90 @@
+{% extends "shop/base.html" %}
+{% load static %}
+
+{% block title %}{{ site_name }} - Quality hardware in Mbarara, Uganda{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>{{ site_name }}</h1>
+    <p>{{ site_tagline }}. Rwebikona, along Mbarara-Bushenyi Road, Mbarara City, Uganda.</p>
+    <p class="hero-phones">📞 Call <a href="tel:{{ phone_primary_intl }}">{{ phone_primary }}</a> or <a href="tel:{{ phone_secondary_intl }}">{{ phone_secondary }}</a> &middot; WhatsApp <a href="https://wa.me/{{ whatsapp_primary }}" target="_blank" rel="noopener">{{ phone_primary }}</a></p>
+    <p style="margin-top:1rem;">
+      <a class="btn btn-accent" href="{% url 'shop:products' %}">Shop all products</a>
+      <a class="btn btn-secondary" href="{% url 'shop:register' %}">Create account</a>
+      <a class="btn" href="{% url 'shop:promotions' %}">Promotions</a>
+    </p>
+  </div>
+  <img class="hero-logo" src="{% static 'shop/img/logo.svg' %}" alt="{{ site_name }} logo">
+</section>
+
+{% for ad in hero_ads %}
+<section class="ad-banner">
+  <h3>{{ ad.title }}</h3><p>{{ ad.subtitle }}</p>
+  {% if ad.link_url %}<a class="btn btn-small" href="{{ ad.link_url }}">Learn more</a>{% endif %}
+</section>
+{% endfor %}
+
+<!-- Categories -->
+<section class="section">
+  <h2>Shop by category</h2>
+  <div class="grid grid-cards">
+    {% for c in categories %}
+    <a class="card cat-card" href="{{ c.get_absolute_url }}">
+      {% if c.image %}<img src="{{ c.image.url }}" alt="{{ c.name }}">{% else %}<img src="{% static 'shop/img/categories/placeholder.svg' %}" alt="{{ c.name }}">{% endif %}
+      <h3>{{ c.name }}</h3>
+      <p class="muted small">{{ c.description|truncatewords:14 }}</p>
+    </a>
+    {% empty %}
+    <p>No categories yet.</p>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Featured products -->
+<section class="section">
+  <h2>Featured hardware</h2>
+  <div class="grid grid-cards">
+    {% for product in featured %}{% include "shop/_product_card.html" %}{% empty %}<p>No products yet.</p>{% endfor %}
+  </div>
+</section>
+
+{% for ad in mid_ads %}
+<section class="ad-banner"><h3>{{ ad.title }}</h3><p>{{ ad.subtitle }}</p></section>
+{% endfor %}
+
+<!-- Video advertisement -->
+<section class="section">
+  <h2>Watch our video advert</h2>
+  <div class="video-wrap">
+    <video controls playsinline preload="metadata" poster="{% static 'shop/img/ads/advert-poster.png' %}">
+      <source src="{% static 'shop/video/goodwill-advert.mp4' %}" type="video/mp4">
+        Your browser does not support video. <a href="{% static 'shop/video/goodwill-advert.mp4' %}">Download the advert</a>.
+    </video>
+  </div>
+  <p class="center muted">One video advert for Good Will Hardware - shared on WhatsApp, Telegram, Instagram, TikTok, YouTube &amp; more. <a href="{% url 'shop:advert_video' %}">Watch &amp; share</a></p>
+</section>
+
+<!-- New arrivals -->
+<section class="section">
+  <h2>New arrivals</h2>
+  <div class="grid grid-cards">
+    {% for product in latest %}{% include "shop/_product_card.html" %}{% empty %}<p>No products yet.</p>{% endfor %}
+  </div>
+</section>
+
+<!-- All forms of advertising & marketing -->
+<section class="section ad-banner">
+  <h2 style="border-color:var(--brand-dark);">All advertising &amp; marketing at Good Will Hardware</h2>
+  <p>Pop-up notifications, pop-up ads, banner ads, hero ads, video advertising, social media advertising on every platform, email/newsletter marketing, promotions &amp; discounts, promo codes, SEO &amp; shareable social kit. Want to advertise with us? <a href="{% url 'shop:advertise' %}">Send your advertising request</a>.</p>
+</section>
+
+<!-- Social media -->
+<section class="section">
+  <h2>Follow {{ site_name }} everywhere</h2>
+  <div class="social-bar">
+    {% for p in social_platforms %}<a class="social-btn social-{{ p.icon }}" href="{{ p.url }}" target="_blank" rel="noopener">{{ p.name }}</a>{% endfor %}
+  </div>
+  <p class="center muted">{{ phone_primary }} / {{ phone_secondary }} &middot; {{ site_address }}</p>
+</section>
+{% endblock %}

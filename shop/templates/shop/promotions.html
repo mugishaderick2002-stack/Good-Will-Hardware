@@ -1,0 +1,38 @@
+{% extends "shop/base.html" %}
+{% block title %}Promotions &amp; offers - {{ site_name }}{% endblock %}
+{% block content %}
+<h1>Promotions, offers &amp; marketing</h1>
+<p class="muted">Special offers from Good Will Hardware, Mbarara. {{ phone_primary }} / {{ phone_secondary }}.</p>
+
+{% for ad in mid_ads %}<section class="ad-banner"><h3>{{ ad.title }}</h3><p>{{ ad.subtitle }}</p></section>{% endfor %}
+
+<section class="section ad-banner">
+  <h2>🎉 Free delivery in Mbarara on orders above UGX 100,000!</h2>
+  <p>Only at Good Will Hardware, Rwebikona, Mbarara-Bushenyi Road. Call {{ phone_primary }}.</p>
+</section>
+
+{% if promo_codes %}
+<section class="section">
+  <h2>Promo codes</h2>
+  <table class="table"><thead><tr><th>Code</th><th>Discount</th><th>Details</th></tr></thead><tbody>
+    {% for p in promo_codes %}<tr><td><code>{{ p.code }}</code></td><td>{{ p.discount_percent }}% off</td><td>{{ p.description }}</td></tr>{% endfor %}
+  </tbody></table>
+  <p class="muted small">Apply your promo code at checkout.</p>
+</section>
+{% endif %}
+
+<section class="section">
+  <h2>On sale</h2>
+  <div class="grid grid-cards">{% for product in on_sale %}{% include "shop/_product_card.html" %}{% empty %}<p>No discounts right now - check back soon!</p>{% endfor %}</div>
+</section>
+
+<section class="section ad-banner">
+  <h2>Subscribe for marketing &amp; promotions</h2>
+  <form method="post" action="{% url 'shop:newsletter_subscribe' %}" style="max-width:420px;">
+    {% csrf_token %}
+    <div class="form-row"><input type="email" name="email" placeholder="Your email" required></div>
+    <div class="form-row"><input type="text" name="name" placeholder="Name (optional)"></div>
+    <button type="submit" class="btn">Subscribe</button>
+  </form>
+</section>
+{% endblock %}

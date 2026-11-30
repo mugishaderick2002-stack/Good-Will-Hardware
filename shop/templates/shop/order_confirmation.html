@@ -1,0 +1,28 @@
+{% extends "shop/base.html" %}
+{% block title %}Order confirmed - {{ site_name }}{% endblock %}
+{% block content %}
+<div class="form-card wide" style="max-width:760px;">
+  <h1>✅ Order #{{ order.pk }} received!</h1>
+  <p>Thank you, {{ order.full_name }}. We will call <strong>{{ order.phone }}</strong> to confirm your order and payment.</p>
+
+  <h2>Details</h2>
+  <p>📍 Deliver to: {{ order.address }}, {{ order.city }}</p>
+  <p>💳 Payment: {{ order.payment_method_display }}</p>
+  {% if order.promo_code %}<p>🏷 Promo code: {{ order.promo_code }} (discount UGX {{ order.discount }})</p>{% endif %}
+  <p><strong>Total: UGX {{ order.total }}</strong></p>
+  <p class="muted">Status: {{ order.get_status_display }}</p>
+
+  <h2>Items</h2>
+  <table class="table">
+    <thead><tr><th>Product</th><th class="num">Qty</th><th class="num">Price</th><th class="num">Total</th></tr></thead>
+    <tbody>
+      {% for item in order.items.all %}
+      <tr><td>{{ item.product_name }}</td><td class="num">{{ item.quantity }}</td><td class="num">UGX {{ item.unit_price }}</td><td class="num">UGX {{ item.line_total }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <p class="muted mt">Questions? Call {{ phone_primary }} or {{ phone_secondary }}, or <a href="https://wa.me/{{ whatsapp_primary }}" target="_blank" rel="noopener">WhatsApp us</a>. Good Will Hardware, {{ site_address }}.</p>
+  <p><a class="btn" href="{% url 'shop:products' %}">Continue shopping</a> <a class="btn btn-secondary" href="{% url 'shop:account' %}">My orders</a></p>
+</div>
+{% endblock %}

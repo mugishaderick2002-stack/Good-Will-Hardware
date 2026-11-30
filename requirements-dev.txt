@@ -1,0 +1,4 @@
+# Local development only (NOT needed at runtime)
+-r requirements.txt
+# used once to (re)generate logo / ad images / video advert assets
+imageio-ffmpeg==0.8.2

@@ -1,0 +1,21 @@
+{% extends "shop/admin/base.html" %}
+{% block title %}{% if instance %}Edit{% else %}Add{% endif %} product - Admin{% endblock %}
+{% block content %}
+<h1>{% if instance %}Edit product: {{ instance.name }}{% else %}Add product{% endif %}</h1>
+<div class="form-card wide" style="margin:0;">
+  {% if form.non_field_errors %}<div class="nonfield-errors">{{ form.non_field_errors }}</div>{% endif %}
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {% for field in form %}
+    <div class="form-row {% if field.name == 'is_featured' or field.name == 'is_active' %}checkbox-row{% endif %}">
+      <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+      {{ field }}
+      {% if field.help_text %}<div class="help">{{ field.help_text }}</div>{% endif %}
+      {{ field.errors }}
+    </div>
+    {% endfor %}
+    <button type="submit" class="btn">Save product</button>
+    <a class="btn btn-secondary" href="{% url 'shop:admin_products' %}">Cancel</a>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "shop/admin/base.html" %}
+{% block title %}Dashboard - Admin - {{ site_name }}{% endblock %}
+{% block content %}
+<h1>Dashboard</h1>
+<div class="stat-grid">
+  <div class="stat"><div class="num">{{ product_count }}</div>Products</div>
+  <div class="stat"><div class="num">{{ category_count }}</div>Categories</div>
+  <div class="stat"><div class="num">{{ customer_count }}</div>Customers</div>
+  <div class="stat"><div class="num">{{ order_count }}</div>Orders</div>
+  <div class="stat"><div class="num">{{ pending_orders }}</div>Pending orders</div>
+  <div class="stat"><div class="num">{{ newsletter_count }}</div>Newsletter subscribers</div>
+  <div class="stat"><div class="num">{{ ad_request_count }}</div>Advertising requests</div>
+  <div class="stat"><div class="num">{{ message_count }}</div>New messages</div>
+</div>
+
+<div class="grid grid-2 mt">
+  <div class="card">
+    <h2>Recent orders</h2>
+    <table class="table"><tbody>
+      {% for o in recent_orders %}
+      <tr><td><a href="{% url 'shop:admin_order_detail' o.pk %}">#{{ o.pk }}</a></td><td>{{ o.full_name }}</td><td>{{ o.get_status_display }}</td><td class="num">UGX {{ o.total }}</td></tr>
+      {% empty %}<tr><td>No orders yet.</td></tr>{% endfor %}
+    </tbody></table>
+    <p><a href="{% url 'shop:admin_orders' %}">All orders →</a></p>
+  </div>
+  <div class="card">
+    <h2>Recent messages</h2>
+    <ul>
+      {% for m in recent_messages %}<li><strong>{{ m.name }}</strong> - {{ m.subject|default:"(no subject)" }}</li>{% empty %}<li>No messages.</li>{% endfor %}
+    </ul>
+    <p><a href="{% url 'shop:admin_messages' %}">All messages →</a></p>
+  </div>
+</div>
+
+<div class="card mt">
+  <h2>Quick actions</h2>
+  <p>
+    <a class="btn btn-small" href="{% url 'shop:admin_product_new' %}">Add product</a>
+    <a class="btn btn-small" href="{% url 'shop:admin_category_new' %}">Add category</a>
+    <a class="btn btn-small btn-secondary" href="{% url 'shop:admin_banners' %}">Manage ads</a>
+    <a class="btn btn-small btn-secondary" href="{% url 'shop:admin_promos' %}">Promo codes</a>
+  </p>
+</div>
+{% endblock %}

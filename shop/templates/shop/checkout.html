@@ -1,0 +1,60 @@
+{% extends "shop/base.html" %}
+{% block title %}Checkout - {{ site_name }}{% endblock %}
+{% block content %}
+<h1>Checkout</h1>
+
+<div class="grid grid-2">
+  <div>
+    <div class="card">
+      <h2>Your order</h2>
+      <table class="table">
+        <thead><tr><th>Product</th><th class="num">Qty</th><th class="num">Total</th></tr></thead>
+        <tbody>
+          {% for item in items %}
+          <tr><td>{{ item.product.name }}</td><td class="num">{{ item.quantity }}</td><td class="num">UGX {{ item.line_total }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <div class="totals"><strong>Subtotal: UGX {{ total }}</strong></div>
+      <p class="muted small">A promo code can be applied below. We will confirm delivery by phone.</p>
+    </div>
+
+    <div class="card mt">
+      <h2>Payment</h2>
+      <p class="muted">Pay on delivery, mobile money (MTN MoMo / Airtel Money) to <strong>{{ phone_primary }}</strong> or <strong>{{ phone_secondary }}</strong>, or bank transfer. We confirm payment by phone/WhatsApp.</p>
+    </div>
+  </div>
+
+  <div class="form-card" style="max-width:none;margin:0;">
+    {% if form.non_field_errors %}<div class="nonfield-errors">{{ form.non_field_errors }}</div>{% endif %}
+    <form method="post" action="{% url 'shop:checkout' %}">
+      {% csrf_token %}
+      <div class="form-row"><label for="id_full_name">Full name</label><input type="text" name="full_name" id="id_full_name" value="{{ form.full_name.value|default:'' }}" required>{{ form.full_name.errors }}</div>
+      <div class="form-row"><label for="id_phone">Phone number</label><input type="text" name="phone" id="id_phone" value="{{ form.phone.value|default:'' }}" required placeholder="e.g. 0764176632">{{ form.phone.errors }}</div>
+      <div class="form-row"><label for="id_email">Email</label><input type="email" name="email" id="id_email" value="{{ form.email.value|default:'' }}">{{ form.email.errors }}</div>
+      <div class="form-row"><label for="id_address">Delivery address</label><input type="text" name="address" id="id_address" value="{{ form.address.value|default:'' }}" required placeholder="Street / area in Mbarara">{{ form.address.errors }}</div>
+      <div class="form-row"><label for="id_city">City / town</label><input type="text" name="city" id="id_city" value="{{ form.city.value|default:'Mbarara' }}">{{ form.city.errors }}</div>
+      <div class="form-row"><label for="id_notes">Order notes</label><textarea name="notes" id="id_notes" rows="3">{{ form.notes.value|default:'' }}</textarea>{{ form.notes.errors }}</div>
+
+      <fieldset>
+        <legend>Payment method</legend>
+        <ul class="radio-list">
+          <li><label><input type="radio" name="payment_method" value="pay_on_delivery" {% if form.payment_method.value != 'mobile_money' and form.payment_method.value != 'bank_transfer' %}checked{% endif %}> Pay on delivery</label></li>
+          <li><label><input type="radio" name="payment_method" value="mobile_money" {% if form.payment_method.value == 'mobile_money' %}checked{% endif %}> Mobile money (MTN MoMo / Airtel Money)</label></li>
+          <li><label><input type="radio" name="payment_method" value="bank_transfer" {% if form.payment_method.value == 'bank_transfer' %}checked{% endif %}> Bank transfer</label></li>
+        </ul>
+        {{ form.payment_method.errors }}
+      </fieldset>
+
+      <div class="form-row">
+        <label for="id_promo_code">Promo code (optional)</label>
+        <input type="text" name="promo_code" id="id_promo_code" value="{{ form.promo_code.value|default:'' }}" maxlength="40">
+        {{ form.promo_code.errors }}
+        {% if promo_codes %}<div class="help">Available: {% for p in promo_codes %}<code>{{ p.code }}</code> ({{ p.discount_percent }}% off){% if not forloop.last %}, {% endif %}{% endfor %}</div>{% endif %}
+      </div>
+
+      <button type="submit" class="btn btn-accent btn-block">Place order</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

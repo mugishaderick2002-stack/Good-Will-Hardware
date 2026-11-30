@@ -1,0 +1,31 @@
+{% extends "shop/base.html" %}
+{% block title %}Contact - {{ site_name }}{% endblock %}
+{% block content %}
+<div class="grid grid-2">
+  <div class="card">
+    <h1>Contact {{ site_name }}</h1>
+    <p>📍 {{ site_address }}</p>
+    <p>📞 <a href="tel:{{ phone_primary_intl }}">{{ phone_primary }}</a> &nbsp; <a href="tel:{{ phone_secondary_intl }}">{{ phone_secondary }}</a></p>
+    <p>💬 <a href="https://wa.me/{{ whatsapp_primary }}" target="_blank" rel="noopener">WhatsApp {{ phone_primary }}</a> &nbsp; <a href="https://wa.me/{{ whatsapp_secondary }}" target="_blank" rel="noopener">WhatsApp {{ phone_secondary }}</a></p>
+    <p>🕘 Open Mon-Sat 8am-6pm, Sun 9am-1pm.</p>
+    <p>Follow us:
+      {% for p in social_platforms %}<a href="{{ p.url }}" target="_blank" rel="noopener">{{ p.name }}</a>{% if not forloop.last %} &middot; {% endif %}{% endfor %}
+    </p>
+    <p><a href="{% url 'shop:chat' %}" class="btn btn-small">Talk to our chat bot</a></p>
+  </div>
+
+  <div class="form-card" style="max-width:none;margin:0;">
+    <h2>Send us a message</h2>
+    {% if form.non_field_errors %}<div class="nonfield-errors">{{ form.non_field_errors }}</div>{% endif %}
+    <form method="post" action="{% url 'shop:contact' %}">
+      {% csrf_token %}
+      <div class="form-row"><label>Name</label>{{ form.name }}{{ form.name.errors }}</div>
+      <div class="form-row"><label>Email</label>{{ form.email }}{{ form.email.errors }}</div>
+      <div class="form-row"><label>Phone</label>{{ form.phone }}{{ form.phone.errors }}</div>
+      <div class="form-row"><label>Subject</label>{{ form.subject }}{{ form.subject.errors }}</div>
+      <div class="form-row"><label>Message</label>{{ form.message }}{{ form.message.errors }}</div>
+      <button type="submit" class="btn btn-block">Send message</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

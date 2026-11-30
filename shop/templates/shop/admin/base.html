@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Admin - {{ site_name }}{% endblock %}</title>
+  <link rel="icon" href="{% static 'shop/img/favicon.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'shop/css/style.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-top">
+      <a class="brand" href="{% url 'shop:admin_dashboard' %}">
+        <img src="{% static 'shop/img/logo.svg' %}" alt="{{ site_name }}" class="logo">
+        <span class="brand-name">{{ site_name }}<small>Admin panel</small></span>
+      </a>
+      <div class="header-actions">
+        <span class="muted small">{{ user.email }}</span>
+        <a class="btn btn-small btn-secondary" href="{% url 'shop:home' %}">View site</a>
+        <form method="post" action="{% url 'shop:admin_logout' %}" class="inline-form">{% csrf_token %}<button type="submit" class="btn btn-small">Log out</button></form>
+      </div>
+    </div>
+  </header>
+
+  <div class="admin-wrap">
+    <nav class="admin-nav">
+      <a href="{% url 'shop:admin_dashboard' %}">Dashboard</a>
+      <a href="{% url 'shop:admin_categories' %}">Categories</a>
+      <a href="{% url 'shop:admin_products' %}">Products</a>
+      <a href="{% url 'shop:admin_orders' %}">Orders</a>
+      <a href="{% url 'shop:admin_customers' %}">Customers</a>
+      <a href="{% url 'shop:admin_banners' %}">Banners/Ads</a>
+      <a href="{% url 'shop:admin_promos' %}">Promo codes</a>
+      <a href="{% url 'shop:admin_newsletter' %}">Newsletter</a>
+      <a href="{% url 'shop:admin_ad_requests' %}">Ad requests</a>
+      <a href="{% url 'shop:admin_messages' %}">Messages</a>
+      <a href="{% url 'shop:admin_chat' %}">Chat logs</a>
+    </nav>
+
+    {% if messages %}<div class="messages">{% for message in messages %}<div class="message message-{{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+
+    {% block content %}{% endblock %}
+  </div>
+</body>
+</html>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#cfe0f2"/>
+  <rect x="8" y="8" width="384" height="384" rx="12" fill="none" stroke="#1e8e3e" stroke-width="3" stroke-dasharray="10 8"/>
+  <text x="200" y="195" text-anchor="middle" font-family="Arial" font-size="30" font-weight="800" fill="#000000">HARDWARE</text>
+  <text x="200" y="235" text-anchor="middle" font-family="Arial" font-size="18" fill="#000000">Category image</text>
+  <text x="200" y="270" text-anchor="middle" font-family="Arial" font-size="16" fill="#1e8e3e">Good Will Hardware</text>
+</svg>

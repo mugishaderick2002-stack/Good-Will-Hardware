@@ -1,0 +1,13 @@
+{% extends "shop/admin/base.html" %}
+{% block title %}Chat logs - Admin{% endblock %}
+{% block content %}
+<h1>Chat bot logs</h1>
+<table class="table">
+  <thead><tr><th>When</th><th>Sender</th><th>User</th><th>Message</th></tr></thead>
+  <tbody>
+    {% for m in chat_messages %}
+    <tr><td>{{ m.created_at|date:"M d, Y H:i" }}</td><td>{{ m.get_sender_display }}</td><td class="small">{{ m.user.email|default:"guest" }}</td><td>{{ m.text|truncatewords:30 }}</td></tr>
+    {% empty %}<tr><td colspan="4">No chat messages.</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "shop/admin/base.html" %}
+{% block title %}Newsletter - Admin{% endblock %}
+{% block content %}
+<h1>Newsletter subscribers (marketing list)</h1>
+<table class="table">
+  <thead><tr><th>Email</th><th>Name</th><th>Phone</th><th>Subscribed</th><th>Active</th></tr></thead>
+  <tbody>
+    {% for s in subscribers %}
+    <tr><td>{{ s.email }}</td><td>{{ s.name|default:"-" }}</td><td>{{ s.phone|default:"-" }}</td><td>{{ s.subscribed_at|date:"M d, Y" }}</td><td>{{ s.active|yesno:"Yes,No" }}</td></tr>
+    {% empty %}<tr><td colspan="5">No subscribers yet.</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endblock %}

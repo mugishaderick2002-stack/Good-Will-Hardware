@@ -1,0 +1,17 @@
+{% extends "shop/admin/base.html" %}
+{% block title %}Advertising requests - Admin{% endblock %}
+{% block content %}
+<h1>Advertising requests</h1>
+<table class="table">
+  <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Type</th><th>Message</th><th>Date</th><th>Handled</th></tr></thead>
+  <tbody>
+    {% for r in ad_requests %}
+    <tr>
+      <td>{{ r.name }}</td><td>{{ r.email }}</td><td>{{ r.phone|default:"-" }}</td><td>{{ r.ad_type|default:"-" }}</td><td class="small">{{ r.message|truncatewords:20 }}</td><td>{{ r.created_at|date:"M d, Y" }}</td>
+      <td>{{ r.handled|yesno:"Yes,No" }}
+        <form method="post" action="{% url 'shop:admin_ad_request_handled' r.pk %}">{% csrf_token %}<button type="submit" class="link-btn small">toggle</button></form></td>
+    </tr>
+    {% empty %}<tr><td colspan="7">No advertising requests.</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "shop/admin/base.html" %}
+{% block title %}Order #{{ order.pk }} - Admin{% endblock %}
+{% block content %}
+<p><a href="{% url 'shop:admin_orders' %}">← All orders</a></p>
+<h1>Order #{{ order.pk }}</h1>
+
+<div class="grid grid-2">
+  <div class="card">
+    <h2>Customer</h2>
+    <p><strong>{{ order.full_name }}</strong></p>
+    <p>📞 {{ order.phone }}</p>
+    <p>✉️ {{ order.email|default:"-" }}</p>
+    <p>📍 {{ order.address }}, {{ order.city }}</p>
+    <p>Notes: {{ order.notes|default:"-" }}</p>
+    <p>Payment: {{ order.payment_method_display }}</p>
+    {% if order.promo_code %}<p>Promo: {{ order.promo_code }} (-UGX {{ order.discount }})</p>{% endif %}
+    <p><strong>Total: UGX {{ order.total }}</strong></p>
+    <p class="muted small">Placed {{ order.created_at|date:"M d, Y H:i" }}</p>
+  </div>
+  <div class="card">
+    <h2>Update status</h2>
+    <form method="post">
+      {% csrf_token %}
+      <div class="form-row">
+        <select name="status">
+          {% for value, label in statuses %}<option value="{{ value }}" {% if order.status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+        </select>
+      </div>
+      <button type="submit" class="btn">Save status</button>
+    </form>
+    <p class="muted small mt">Current: {{ order.get_status_display }}</p>
+  </div>
+</div>
+
+<h2 class="mt">Items</h2>
+<table class="table">
+  <thead><tr><th>Product</th><th class="num">Qty</th><th class="num">Price</th><th class="num">Total</th></tr></thead>
+  <tbody>
+    {% for item in order.items.all %}
+    <tr><td>{{ item.product_name }}</td><td class="num">{{ item.quantity }}</td><td class="num">UGX {{ item.unit_price }}</td><td class="num">UGX {{ item.line_total }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

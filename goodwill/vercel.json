@@ -1,0 +1,14 @@
+{
+    "builds": [
+        {
+            "src": "goodwill/wsgi.py",
+            "use": "@vercel/python"
+        }
+    ],
+    "routes": [
+        {
+            "src": "/(.*)",
+            "dest": "goodwill/wsgi.py"
+        }
+    ]
+}

@@ -1,0 +1,18 @@
+{% extends "shop/admin/base.html" %}
+{% block title %}Products - Admin{% endblock %}
+{% block content %}
+<div class="row" style="justify-content:space-between;"><h1>Products</h1><a class="btn" href="{% url 'shop:admin_product_new' %}">Add product</a></div>
+<table class="table">
+  <thead><tr><th>Name</th><th>Category</th><th class="num">Price</th><th class="num">Stock</th><th>Featured</th><th>Active</th><th>Actions</th></tr></thead>
+  <tbody>
+    {% for p in products %}
+    <tr>
+      <td>{{ p.name }}</td><td>{{ p.category.name }}</td><td class="num">UGX {{ p.price }}</td><td class="num">{{ p.stock }}</td>
+      <td>{{ p.is_featured|yesno:"Yes,No" }}</td><td>{{ p.is_active|yesno:"Yes,No" }}</td>
+      <td><a href="{% url 'shop:admin_product_edit' p.pk %}">Edit</a> &middot;
+        <form method="post" action="{% url 'shop:admin_product_delete' p.pk %}" class="inline-form">{% csrf_token %}<button type="submit" class="link-btn">Delete</button></form></td>
+    </tr>
+    {% empty %}<tr><td colspan="7">No products.</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endblock %}

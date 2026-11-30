@@ -1,0 +1,28 @@
+{% extends "shop/base.html" %}
+{% load static %}
+{% block title %}Welcome to {{ site_name }}!{% endblock %}
+{% block content %}
+<section class="hero center" style="flex-direction:column;">
+  <img src="{% static 'shop/img/logo.svg' %}" alt="{{ site_name }} logo" style="height:90px;background:var(--pale-blue);border-radius:12px;padding:0.4rem;">
+  <h1>Welcome to {{ site_name }}!</h1>
+  <p style="max-width:760px;">{{ site_tagline }}</p>
+  <p style="max-width:760px;">📍 {{ site_address }} · 📞 <a href="tel:{{ phone_primary_intl }}">{{ phone_primary }}</a> / <a href="tel:{{ phone_secondary_intl }}">{{ phone_secondary }}</a></p>
+</section>
+
+<!-- WELCOMING SPEAKER ADVERT - always appears on login. Native play button. -->
+<section class="section ad-banner" style="max-width:760px;margin:1rem auto;">
+  <h2>🔊 Welcoming speaker advert</h2>
+  <p><strong>Good Will Hardware</strong> - quality hardware materials for you live better!!!, live longer. Listen, then shop!</p>
+  <audio controls autoplay preload="auto" style="width:100%;margin-top:0.6rem;">
+    <source src="{% static 'shop/audio/welcome.mp3' %}" type="audio/mpeg">
+    Your browser does not support audio. <a href="{% static 'shop/audio/welcome.mp3' %}">Download the welcome message</a>.
+  </audio>
+  <p class="muted small mt">(Press ▶ if your browser blocks automatic sound; we use a female voice. If silent, allow audio.)</p>
+</section>
+
+<p class="center">
+  <a class="btn btn-accent" href="{{ next|default:'/' }}">Continue shopping →</a>
+  <a class="btn btn-secondary" href="{% url 'shop:products' %}">All products</a>
+  <a class="btn" href="https://wa.me/{{ whatsapp_primary }}" target="_blank" rel="noopener">WhatsApp us</a>
+</p>
+{% endblock %}

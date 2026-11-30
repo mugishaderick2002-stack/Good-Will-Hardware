@@ -1,0 +1,33 @@
+{% extends "shop/base.html" %}
+{% block title %}Chat bot - {{ site_name }}{% endblock %}
+{% block content %}
+<h1>💬 Good Will Hardware Chat Bot</h1>
+<p class="muted">Ask about hardware, prices, ordering, payment, delivery, location, hours or social media. Just type and send. Or call {{ phone_primary }} / {{ phone_secondary }}.</p>
+
+<div class="chat-window" style="max-width:760px;margin:0 auto;">
+  <div class="chat-log">
+    <div class="chat-bubble bot"><strong>Good Will Hardware bot:</strong> Hello! Welcome to Good Will Hardware in Mbarara. How can we help you today?</div>
+    {% for m in history %}
+      <div class="chat-bubble {% if m.sender == 'user' %}user{% else %}bot{% endif %}">
+        {% if m.sender == 'bot' %}<strong>Good Will Hardware bot:</strong> {% endif %}{{ m.text|linebreaksbr }}
+      </div>
+    {% endfor %}
+  </div>
+
+  <form method="post" action="{% url 'shop:chat' %}" class="chat-form">
+    {% csrf_token %}
+    <input type="text" name="message" placeholder="Type your message..." required autocomplete="off">
+    <button type="submit" class="btn">Send</button>
+  </form>
+
+  <div class="chat-suggest">
+    <span>Where are you located?</span><span>What are your prices?</span><span>How do I pay?</span>
+    <span>Delivery?</span><span>Ordering help</span><span>Opening hours?</span><span>Social media?</span><span>Call you?</span>
+  </div>
+
+  <div class="row" style="justify-content:space-between;margin-top:0.8rem;">
+    <form method="post" action="{% url 'shop:chat_clear' %}">{% csrf_token %}<button type="submit" class="link-btn small">Clear chat</button></form>
+    <a class="small" href="https://wa.me/{{ whatsapp_primary }}" target="_blank" rel="noopener">Prefer a human? WhatsApp {{ phone_primary }}</a>
+  </div>
+</div>
+{% endblock %}
