@@ -1,14 +1,8 @@
 {
-    "builds": [
+    "rewrites": [
         {
-            "src": "goodwill/wsgi.py",
-            "use": "@vercel/python"
-        }
-    ],
-    "routes": [
-        {
-            "src": "/(.*)",
-            "dest": "goodwill/wsgi.py"
+            "source": "/(.*)",
+            "destination": "/goodwill/wsgi.py"
         }
     ]
 }
