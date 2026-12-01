@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/(.*)",
-      "destination": "/goodwill/wsgi.py"
+      "destination": "/api/index.py"
     }
   ]
 }
